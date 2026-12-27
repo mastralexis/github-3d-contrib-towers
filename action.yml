@@ -1,0 +1,47 @@
+name: "3D Contribution Towers"
+description: "Generate transparent, top-down 3D SVG contribution towers inspired by the classic PS2 boot screen."
+author: "mastralexis"
+
+branding:
+  icon: "bar-chart-2"
+  color: "blue"
+
+inputs:
+  github_username:
+    description: "GitHub username to fetch contributions for."
+    required: false
+    default: ${{ github.repository_owner }}
+  github_token:
+    description: "GitHub token with GraphQL read access."
+    required: false
+    default: ${{ github.token }}
+  layout:
+    description: "Grid layout: 'weekly' (13x4 few towers) or 'daily' (53x7 many towers)."
+    required: false
+    default: "daily"
+  theme:
+    description: "Theme to generate: 'dark', 'light', or 'both'."
+    required: false
+    default: "both"
+  output_dir:
+    description: "Directory where the SVG files will be saved."
+    required: false
+    default: "assets"
+  output_prefix:
+    description: "Filename prefix (produces <prefix>-dark.svg / <prefix>-light.svg)."
+    required: false
+    default: "contrib-towers"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Generate 3D contribution towers SVG
+      shell: bash
+      env:
+        GITHUB_USERNAME: ${{ inputs.github_username }}
+        GITHUB_TOKEN: ${{ inputs.github_token }}
+        TOWER_LAYOUT: ${{ inputs.layout }}
+        TOWER_THEME: ${{ inputs.theme }}
+        OUTPUT_DIR: ${{ inputs.output_dir }}
+        OUTPUT_PREFIX: ${{ inputs.output_prefix }}
+      run: python3 "${{ github.action_path }}/generate_towers.py"
