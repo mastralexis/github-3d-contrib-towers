@@ -9,6 +9,22 @@ Choose between two layouts using the `layout` input:
 - **`daily`** *(default)* — Exact `53 × 7` GitHub contribution grid (one tower per day).
 - **`weekly`** — Compact `13 × 4` grid of chunkier monoliths (one tower per week, 52 weeks total).
 
+### `daily` (53 × 7)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="examples/daily-dark.svg" />
+    <img src="examples/daily-light.svg" width="100%" alt="Daily 3D contribution towers preview" />
+  </picture>
+</p>
+
+### `weekly` (13 × 4)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="examples/weekly-dark.svg" />
+    <img src="examples/weekly-light.svg" width="100%" alt="Weekly 3D contribution towers preview" />
+  </picture>
+</p>
+
 ---
 
 ## Quick Start
@@ -22,7 +38,7 @@ name: Update 3D Contribution Towers
 
 on:
   schedule:
-    - cron: "30 0 * * *" # Daily at 00:30 UTC
+    - cron: "30 0 * * *"
   workflow_dispatch:
 
 permissions:
@@ -38,8 +54,8 @@ jobs:
       - name: Generate 3D contribution towers
         uses: mastralexis/github-3d-contrib-towers@v1
         with:
-          layout: daily # Change to 'weekly' for fewer, chunkier towers
-          theme: both   # 'dark', 'light', or 'both'
+          layout: daily
+          theme: both
 
       - name: Commit generated SVGs
         run: |
